@@ -1,143 +1,99 @@
-# Personal Finance Manager
+Personal Finance Manager
+A personal finance management project developed with Python, SQL Server, and Power BI.
+About the Project
+Personal Finance Manager is a project focused on managing and analyzing personal financial transactions. It combines a Python application connected to a SQL Server database with Power BI dashboards for financial and budget analysis.
 
-A personal finance management system developed in Python with SQL Server integration.
+The project was developed to practice Python programming, relational databases, data modeling, SQL queries, and data visualization.
 
-## 📌 About the Project
-
-**Personal Finance Manager** is a simple application for managing financial transactions. It allows users to register and view income and expenses, list transactions, and calculate their current balance.
-
-The project was developed to practice the integration between a Python application and a SQL Server database, including database operations such as insertion, querying, updating, and deletion.
-
-## 🛠️ Technologies
-
-* Python
-* SQL Server
-* pyodbc
-* Git
-* GitHub
-* VS Code
-
-## 📂 Project Structure
-
-```text
-personal-finance-manager/
-│
+Language: [Português (Brasil)](README.pt-BR.md)
+Technologies
+- Python
+- SQL Server
+- pyodbc
+- Power BI
+- DAX
+- Power Query
+- Excel
+- Git and GitHub
+Project Structure
+Personal-Finance-Manager/
 ├── src/
 │   ├── main.py
 │   └── database.py
-│
 ├── sql/
 │   └── database.sql
-│
+├── data/
+│   └── Financial_Dataset.xlsx
+├── screenshots/
+│   ├── financial-overview.png
+│   └── spending-budget-analysis.png
+├── PersonalFinanceManager.pbix
 ├── .gitignore
-└── README.md
-```
+├── README.md
+└── README.pt-BR.md
+Python Application
+The Python application uses pyodbc to connect to SQL Server.
+Features
+- Register income transactions
+- Register expense transactions
+- List financial transactions
+- Calculate the current balance
+- Store and retrieve financial information from SQL Server
+Power BI Dashboards
+The project includes two Power BI report pages built using a fictional financial dataset containing transactions and budget information for 2026.
+1. Financial Overview
+Provides an overview of the financial situation, including:
+- Total income
+- Total expenses
+- Balance
+- Savings rate
+- Monthly income and expenses
+- Monthly balance
+- Expense distribution by category
+- Month filtering
 
-## ⚙️ Features
+2. Spending & Budget Analysis
+Focuses on spending patterns and budget monitoring, including:
+- Total budget
+- Total expenses
+- Remaining budget
+- Budget utilization
+- Budget versus actual expenses by category
+- Monthly expenses
+- Budget distribution by category
+- Month filtering
 
-* Add income transactions
-* Add expense transactions
-* List financial transactions
-* Calculate the current balance
-* Store financial data in SQL Server
-* Retrieve data from the database
-* Perform financial calculations using database queries
+Data and Modeling
+The Power BI report uses a dataset stored in data/Financial_Dataset.xlsx.
 
-## 🗄️ Database
+The model includes date and category dimensions connected to the transaction and budget tables. Measures were created with DAX to calculate financial indicators and support the report visuals.
+Database
+The Python application uses a SQL Server database named PersonalFinanceManager.
 
-The project uses a SQL Server database named **PersonalFinanceManager**.
-
-### Categories
-
-The `categorias` table stores the categories used by financial transactions:
-
-* Salary
-* Food
-* Housing
-* Transportation
-* Leisure
-
-### Transactions
-
-The `transacoes` table stores financial transactions with the following information:
-
-* ID
-* Description
-* Amount
-* Type
-* Date
-* Category
-
-## 🔌 Python + SQL Server Integration
-
-The application communicates with SQL Server using the **pyodbc** library.
-
-The database connection is used to perform operations such as:
-
-* inserting new transactions;
-* retrieving transactions;
-* calculating the financial balance;
-* accessing stored database information.
-
-## ▶️ How to Run
-
-1. Make sure SQL Server is installed and running.
-2. Create the `PersonalFinanceManager` database.
-3. Execute the SQL script located at:
-
-```text
+The database script is located at:
 sql/database.sql
-```
-
-4. Install the required Python dependency:
-
-```bash
-pip install pyodbc
-```
-
-5. Run the application:
-
-```bash
-python src/main.py
-```
-
-## 📋 Application Menu
-
-```text
-===== PERSONAL FINANCE MANAGER =====
-1. Add income
-2. Add expense
-3. List transactions
-4. Check balance
-0. Exit
-```
-
-## 🎯 Learning Objectives
-
+How to Run the Python Application
+1. Make sure SQL Server is installed and running.
+2. Create the PersonalFinanceManager database by executing sql/database.sql.
+3. Install the required dependency:
+   pip install pyodbc
+4. Run the application from the project root:
+   python src/main.py
+Learning Objectives
 This project was developed to practice:
-
-* Python
-* SQL
-* SQL Server
-* Basic database modeling
-* Python and database integration
-* CRUD operations
-* Git and GitHub
-* Project organization
-
-## 📈 Future Improvements
-
-Possible future improvements include:
-
-* Input validation
-* Category selection by name
-* Improved transaction display
-* Financial reports
-* Graphical interface
-* Additional database features
-
-## ✅ Status
-
-**Completed**
+- Python programming
+- SQL and relational database concepts
+- Python and SQL Server integration
+- Data modeling
+- Data analysis and visualization
+- Power BI, DAX, and Power Query
+- Git and GitHub
+Future Improvements
+- Add input validation and additional application features
+- Expand financial reporting capabilities
+- Improve the Python application's user interface
+- Extend the data analysis and dashboard functionality
+Status
+In progress
 
 Developed as part of my Software Engineering studies.
