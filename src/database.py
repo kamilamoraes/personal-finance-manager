@@ -12,56 +12,75 @@ def conectar_banco():
 
 def listar_transacoes():
     conexao = conectar_banco()
+    cursor = None
 
-    cursor = conexao.cursor()
-    cursor.execute("SELECT * FROM transacoes")
+    try:
+        cursor = conexao.cursor()
+        cursor.execute("SELECT * FROM transacoes")
 
-    transacoes = cursor.fetchall()
+        transacoes = cursor.fetchall()
 
-    for transacao in transacoes:
-        print(transacao)
+        for transacao in transacoes:
+            print(transacao)
 
-    cursor.close()
-    conexao.close()
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+        conexao.close()
 
 def adicionar_transacao(descricao, valor, tipo, data, categoria_id):
     conexao = conectar_banco()
-    cursor = conexao.cursor()
+    cursor = None
 
-    cursor.execute(
-        "INSERT INTO transacoes(descricao, valor, tipo, data, categoria_id) "
-        "VALUES (?, ?, ?, ?, ?)",
-        descricao,
-        valor,
-        tipo,
-        data,
-        categoria_id
-    )
+    try:
+        cursor = conexao.cursor()
 
-    conexao.commit()
+        cursor.execute(
+            "INSERT INTO transacoes(descricao, valor, tipo, data, categoria_id) "
+            "VALUES (?, ?, ?, ?, ?)",
+            descricao,
+            valor,
+            tipo,
+            data,
+            categoria_id
+        )
 
-    cursor.close()
-    conexao.close()
+        conexao.commit()
+        print("Transação adicionada com sucesso!")
+
+    except Exception:
+        conexao.rollback()
+        raise
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+        conexao.close()
 
 def consultar_saldo():
     conexao = conectar_banco()
-    cursor = conexao.cursor()
+    cursor = None
 
-    cursor.execute("""
-        SELECT
-            SUM(CASE WHEN tipo = 'receita' THEN valor ELSE 0 END) -
-            SUM(CASE WHEN tipo = 'despesa' THEN valor ELSE 0 END)
-        FROM transacoes
-    """)
+    try:
+        cursor = conexao.cursor()
 
-    saldo = cursor.fetchone()[0]
+        cursor.execute("""
+            SELECT
+                SUM(CASE WHEN tipo = 'receita' THEN valor ELSE 0 END) -
+                SUM(CASE WHEN tipo = 'despesa' THEN valor ELSE 0 END)
+            FROM transacoes
+        """)
 
-    cursor.close()
-    conexao.close()
+        saldo = cursor.fetchone()[0]
 
+        return saldo
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+        conexao.close()
 
     return saldo
-
-
-
-
