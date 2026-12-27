@@ -28,15 +28,9 @@ def adicionar_transacao(descricao, valor, tipo, data, categoria_id):
     conexao = conectar_banco()
     cursor = conexao.cursor()
 
-    cursor.execute("SELECT MAX(id) FROM transacoes")
-    ultimo_id = cursor.fetchone()[0]
-
-    novo_id = ultimo_id + 1
-
     cursor.execute(
-        "INSERT INTO transacoes(id, descricao, valor, tipo, data, categoria_id) "
-        "VALUES (?, ?, ?, ?, ?, ?)",
-        novo_id,
+        "INSERT INTO transacoes(descricao, valor, tipo, data, categoria_id) "
+        "VALUES (?, ?, ?, ?, ?)",
         descricao,
         valor,
         tipo,
