@@ -4,7 +4,7 @@ CREATE TABLE categorias (
 );
 
 CREATE TABLE transacoes (
-    id INT PRIMARY KEY,
+    id INT IDENTITY(1,1) PRIMARY KEY,
     descricao VARCHAR(200) NOT NULL,
     valor DECIMAL(10,2) NOT NULL,
     tipo VARCHAR(20) NOT NULL,
@@ -23,13 +23,13 @@ VALUES
 
 SELECT * FROM categorias;
 
-INSERT INTO transacoes (id, descricao, valor, tipo, data, categoria_id)
+INSERT INTO transacoes (descricao, valor, tipo, data, categoria_id)
 VALUES
-(1, 'Salário mensal', 3500.00, 'receita', '2026-09-01', 1),
-(2, 'Aluguel', 1000.00, 'despesa', '2026-09-02', 3),
-(3, 'Supermercado', 450.00, 'despesa', '2026-09-03', 2),
-(4, 'Passagem de ônibus', 120.00, 'despesa', '2026-09-04', 4),
-(5, 'Cinema', 80.00, 'despesa', '2026-09-05', 5);
+('Salário mensal', 3500.00, 'receita', '2026-09-01', 1),
+('Aluguel', 1000.00, 'despesa', '2026-09-02', 3),
+('Supermercado', 450.00, 'despesa', '2026-09-03', 2),
+('Passagem de ônibus', 120.00, 'despesa', '2026-09-04', 4),
+('Cinema', 80.00, 'despesa', '2026-09-05', 5);
 
 SELECT * FROM transacoes;
 
@@ -81,8 +81,23 @@ UPDATE transacoes
 SET valor = 450.00
 WHERE id = 3;
 
-
-
-
-
-
+-- Resumo financeiro por mês
+SELECT
+    YEAR(data) AS ano,
+    MONTH(data) AS mes,
+    SUM(CASE
+        WHEN tipo = 'receita' THEN valor
+        ELSE 0
+    END) AS total_receitas,
+    SUM(CASE
+        WHEN tipo = 'despesa' THEN valor
+        ELSE 0
+    END) AS total_despesas,
+    SUM(CASE
+        WHEN tipo = 'receita' THEN valor
+        WHEN tipo = 'despesa' THEN -valor
+        ELSE 0
+    END) AS saldo
+FROM transacoes
+GROUP BY YEAR(data), MONTH(data)
+ORDER BY ano, mes;
