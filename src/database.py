@@ -16,7 +16,19 @@ def listar_transacoes():
 
     try:
         cursor = conexao.cursor()
-        cursor.execute("SELECT * FROM transacoes")
+        cursor.execute("""
+            SELECT
+                transacoes.id,
+                transacoes.descricao,
+                transacoes.valor,
+                transacoes.tipo,
+                transacoes.data,
+                categorias.nome
+            FROM transacoes
+            INNER JOIN categorias
+                ON transacoes.categoria_id = categorias.id
+            ORDER BY transacoes.data DESC
+        """)
 
         transacoes = cursor.fetchall()
 
