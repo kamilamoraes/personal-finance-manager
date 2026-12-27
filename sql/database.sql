@@ -10,7 +10,10 @@ CREATE TABLE transacoes (
     tipo VARCHAR(20) NOT NULL,
     data DATE NOT NULL,
     categoria_id INT NOT NULL,
+    
     FOREIGN KEY (categoria_id) REFERENCES categorias(id)
+    CHECK (valor > 0),
+    CHECK (tipo IN ('receita', 'despesa'))
 );
 
 INSERT INTO categorias (id, nome)
