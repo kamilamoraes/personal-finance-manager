@@ -47,6 +47,25 @@ def solicitar_categoria():
         except ValueError:
             print("Digite um número válido.")
 
+def adicionar_transacao_interativa(tipo):
+    descricao = input(f"Descrição da {tipo}: ")
+    valor = solicitar_valor()
+    categoria_id = solicitar_categoria()
+    data = solicitar_data()
+
+    adicionar_transacao(
+        descricao,
+        valor,
+        tipo,
+        data,
+        categoria_id
+    )
+
+    print(f"{tipo.capitalize()} adicionada:", descricao)
+    print("Valor:", valor)
+    print("Categoria:", categoria_id)
+    print("Data:", data)
+
 def main():
     opcao = ""
 
@@ -61,43 +80,10 @@ def main():
         opcao = input ("Escolha uma opção:")
 
         if opcao == "1":
-            descricao = input("Descrição da receita: ")
-            valor = solicitar_valor()
-            categoria_id = solicitar_categoria()
-            data = solicitar_data()
-
-       
-            adicionar_transacao(
-            descricao,
-            valor,
-            "receita",
-            data,
-            categoria_id
-        )
-
-            print("Receita adicionada:", descricao)
-            print("Valor:", valor)
-            print("Categoria:", categoria_id)
-            print("Data:", data)
+            adicionar_transacao_interativa("receita")
 
         elif opcao == "2":
-            descricao = input("Descrição da despesa: ")
-            valor = solicitar_valor()
-            categoria_id = solicitar_categoria()
-            data = solicitar_data()
-
-            adicionar_transacao(
-                descricao,
-                valor,
-                "despesa",
-                data,
-                categoria_id
-            )
-
-            print("Despesa adicionada:", descricao)
-            print("Valor:", valor)
-            print("Categoria:", categoria_id)
-            print("Data:", data)
+            adicionar_transacao_interativa("despesa")
 
         elif opcao == "3":
             listar_transacoes()
