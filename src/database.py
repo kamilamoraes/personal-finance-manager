@@ -10,7 +10,7 @@ def conectar_banco():
 
     return conexao
 
-def listar_transacoes():
+def listar_transacoes(exibir=True):
     conexao = conectar_banco()
     cursor = None
 
@@ -32,8 +32,11 @@ def listar_transacoes():
 
         transacoes = cursor.fetchall()
 
-        for transacao in transacoes:
-            print(transacao)
+        if exibir:
+            for transacao in transacoes:
+                print(transacao)
+
+        return transacoes
 
     finally:
         if cursor is not None:
