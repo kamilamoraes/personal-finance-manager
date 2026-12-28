@@ -41,6 +41,22 @@ def listar_transacoes():
 
         conexao.close()
 
+def listar_categorias():
+    conexao = conectar_banco()
+    cursor = None
+
+    try:
+        cursor = conexao.cursor()
+        cursor.execute("SELECT id, nome FROM categorias ORDER BY id")
+
+        return cursor.fetchall()
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+        conexao.close()
+
 def adicionar_transacao(descricao, valor, tipo, data, categoria_id):
     conexao = conectar_banco()
     cursor = None
