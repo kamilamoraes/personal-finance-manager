@@ -216,3 +216,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Generated files and local backups
+data/Financial_Analysis.xlsx
+data/transacoes_backup.csv
+sql/database_backup.sql
